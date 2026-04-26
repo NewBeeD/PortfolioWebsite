@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>404 — Danphil Daniel</title>
+<meta name="description" content="The page you requested could not be found." />
+<meta name="robots" content="noindex" />
+<meta name="theme-color" content="#0a0a0a" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --bg-2: #060606;
+    --surface: rgba(15, 15, 15, 0.84);
+    --border: #1f1f1f;
+    --border-bright: #2a2a2a;
+    --text-primary: #f0ece3;
+    --text-muted: #787878;
+    --accent: #e8a03a;
+    --accent-2: #ffd58a;
+    --accent-dim: rgba(232, 160, 58, 0.12);
+    --accent-glow: rgba(232, 160, 58, 0.28);
+    --serif: "Playfair Display", Georgia, serif;
+    --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+    --ease: cubic-bezier(.2,.8,.2,1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    min-height: 100%;
+    background: var(--bg);
+  }
+
+  body {
+    min-height: 100vh;
+    font-family: var(--mono);
+    color: var(--text-primary);
+    background:
+      radial-gradient(60% 50% at 80% 10%, rgba(232, 160, 58, 0.08), transparent 60%),
+      radial-gradient(45% 35% at 15% 90%, rgba(232, 160, 58, 0.06), transparent 65%),
+      linear-gradient(180deg, var(--bg) 0%, var(--bg-2) 100%);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.6 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .corner-mark {
+    position: fixed;
+    width: 28px;
+    height: 28px;
+    pointer-events: none;
+    opacity: 0.45;
+  }
+
+  .corner-mark::before,
+  .corner-mark::after {
+    content: "";
+    position: absolute;
+    background: var(--accent);
+  }
+
+  .corner-mark.tl { top: 18px; left: 18px; }
+  .corner-mark.tr { top: 18px; right: 18px; }
+  .corner-mark.bl { bottom: 18px; left: 18px; }
+  .corner-mark.br { bottom: 18px; right: 18px; }
+  .corner-mark.tl::before { top: 0; left: 0; width: 14px; height: 1px; }
+  .corner-mark.tl::after  { top: 0; left: 0; width: 1px; height: 14px; }
+  .corner-mark.tr::before { top: 0; right: 0; width: 14px; height: 1px; }
+  .corner-mark.tr::after  { top: 0; right: 0; width: 1px; height: 14px; }
+  .corner-mark.bl::before { bottom: 0; left: 0; width: 14px; height: 1px; }
+  .corner-mark.bl::after  { bottom: 0; left: 0; width: 1px; height: 14px; }
+  .corner-mark.br::before { bottom: 0; right: 0; width: 14px; height: 1px; }
+  .corner-mark.br::after  { bottom: 0; right: 0; width: 1px; height: 14px; }
+
+  .shell {
+    width: min(920px, calc(100vw - 2rem));
+    padding: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(16px);
+    position: relative;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.45);
+  }
+
+  .shell::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    pointer-events: none;
+  }
+
+  .meta,
+  .foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 0.72rem;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+  }
+
+  .meta {
+    margin-bottom: clamp(2rem, 7vw, 5rem);
+  }
+
+  .meta .brand b,
+  .foot .accent {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(220px, 0.7fr);
+    gap: clamp(1.75rem, 5vw, 4rem);
+    align-items: end;
+  }
+
+  .code {
+    font-family: var(--serif);
+    font-size: clamp(5rem, 18vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.06em;
+  }
+
+  .code .dot {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  h1 {
+    margin-top: 1rem;
+    font-family: var(--serif);
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    max-width: 10ch;
+  }
+
+  p {
+    margin-top: 1rem;
+    max-width: 52ch;
+    color: #b9b3a8;
+    font-size: 0.95rem;
+    line-height: 1.85;
+  }
+
+  .actions {
+    margin-top: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0.85rem 1.15rem;
+    border: 1px solid var(--border-bright);
+    color: var(--text-primary);
+    text-decoration: none;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    transition: transform 0.25s var(--ease), border-color 0.25s var(--ease), background 0.25s var(--ease), box-shadow 0.25s var(--ease);
+  }
+
+  .button:hover,
+  .button:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    box-shadow: 0 0 24px var(--accent-glow);
+    outline: none;
+  }
+
+  .button.primary {
+    background: linear-gradient(180deg, rgba(232, 160, 58, 0.18), rgba(232, 160, 58, 0.08));
+  }
+
+  .aside {
+    border-left: 1px solid var(--border);
+    padding-left: clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .label {
+    color: var(--accent);
+    letter-spacing: 0.26em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    margin-bottom: 1.1rem;
+  }
+
+  .aside p {
+    margin-top: 0;
+    font-size: 0.88rem;
+    line-height: 1.9;
+  }
+
+  .links {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .links a {
+    color: var(--text-primary);
+    text-decoration: none;
+    width: fit-content;
+    position: relative;
+    padding-bottom: 0.3rem;
+  }
+
+  .links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.25s var(--ease);
+  }
+
+  .links a:hover::after,
+  .links a:focus-visible::after {
+    transform: scaleX(1);
+  }
+
+  .foot {
+    margin-top: clamp(2rem, 6vw, 4rem);
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 760px) {
+    .body {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .aside {
+      border-left: 0;
+      border-top: 1px solid var(--border);
+      padding-left: 0;
+      padding-top: 1.25rem;
+    }
+
+    .meta,
+    .foot {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="corner-mark tl" aria-hidden="true"></div>
+  <div class="corner-mark tr" aria-hidden="true"></div>
+  <div class="corner-mark bl" aria-hidden="true"></div>
+  <div class="corner-mark br" aria-hidden="true"></div>
+
+  <main class="shell">
+    <div class="meta">
+      <div class="brand"><b>DD</b> / render static site</div>
+      <div>missing route</div>
+    </div>
+
+    <section class="body" aria-labelledby="page-title">
+      <div>
+        <div class="code">404<span class="dot">.</span></div>
+        <h1 id="page-title">This page does not exist.</h1>
+        <p>
+          The URL is valid enough to reach the site, but there is no file here to serve.
+          Use the main entry point to get back to the portfolio.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="/">Back to home</a>
+          <a class="button" href="mailto:danieldanphil@gmail.com">Contact</a>
+        </div>
+      </div>
+
+      <aside class="aside" aria-label="Recovery options">
+        <div class="label">available paths</div>
+        <p>
+          Render will serve this file for unknown routes on the static site, which keeps the experience cleaner than a generic platform error page.
+        </p>
+        <div class="links">
+          <a href="/">Home</a>
+          <a href="https://github.com/NewBeeD" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="mailto:danieldanphil@gmail.com">Email</a>
+        </div>
+      </aside>
+    </section>
+
+    <div class="foot">
+      <div>© 2026 — Danphil Daniel</div>
+      <div><span class="accent">Built by hand</span> · Dominica</div>
+    </div>
+  </main>
+</body>
+</html>
